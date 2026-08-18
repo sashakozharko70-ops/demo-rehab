@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тарас Мельник — Реабілітолог</title>
+<style>
+  :root {
+    --accent: #2f7d6e;
+    --accent-dark: #235f54;
+    --neutral: #f4f2ee;
+    --text-dark: #2b2b2b;
+    --text-muted: #6b6b6b;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  a { text-decoration: none; }
+
+  img, svg { max-width: 100%; display: block; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    text-align: center;
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background-color: var(--accent-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+  }
+  .btn-outline:hover {
+    background-color: var(--accent);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .btn-block { width: 100%; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid #e5e2dc;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+
+  .brand h1 {
+    font-size: 1.3rem;
+  }
+  .brand span {
+    display: block;
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .header-inner .btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--neutral);
+    padding: 60px 0 70px;
+  }
+
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-photo {
+    flex: 0 0 220px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 4rem;
+    margin: 0 auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+
+  .hero-text {
+    flex: 1 1 380px;
+  }
+
+  .hero-text h2 {
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+  }
+
+  .hero-text .role {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .hero-list {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .hero-list li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+  }
+  .hero-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ---------- Section shared ---------- */
+  section {
+    padding: 60px 0;
+  }
+
+  section h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-alt {
+    background: var(--neutral);
+  }
+
+  /* ---------- Services ---------- */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid #e5e2dc;
+    border-radius: 12px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .service-card .price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .about-text {
+    flex: 1 1 500px;
+  }
+
+  .about-facts {
+    flex: 0 0 280px;
+    background: var(--white);
+    border: 1px solid #e5e2dc;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .about-facts ul {
+    list-style: none;
+  }
+
+  .about-facts li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+  }
+  .about-facts li:last-child { border-bottom: none; }
+  .about-facts strong {
+    display: block;
+    color: var(--accent-dark);
+  }
+
+  .about-text p {
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+
+  /* ---------- Reviews ---------- */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 26px;
+    border: 1px solid #e5e2dc;
+    position: relative;
+  }
+
+  .review-card p.quote {
+    font-style: italic;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+
+  .review-card .author {
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-size: 0.9rem;
+  }
+
+  .stars {
+    color: var(--accent);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  /* ---------- Contacts ---------- */
+  .contact-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .contact-wrap {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .contact-info {
+    flex: 1 1 260px;
+  }
+
+  .contact-info h3 {
+    margin-bottom: 14px;
+    font-size: 1.2rem;
+  }
+
+  .contact-info p {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+  }
+
+  .booking-form {
+    flex: 1 1 340px;
+    background: var(--white);
+    border: 1px solid #e5e2dc;
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8d4cc;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .form-success {
+    display: none;
+    background: var(--neutral);
+    border: 1px solid var(--accent);
+    color: var(--accent-dark);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .form-success.visible {
+    display: block;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--accent-dark);
+    color: var(--white);
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  footer p { margin-bottom: 6px; }
+  footer .disclaimer {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    max-width: 600px;
+    margin: 10px auto 0;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .header-inner { flex-direction: column; gap: 12px; }
+    .hero-inner { flex-direction: column; text-align: center; }
+    .hero-list { text-align: left; display: inline-block; }
+    section h2 { font-size: 1.5rem; }
+    .about-facts { flex-basis: 100%; }
+    .contact-buttons .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Тарас Мельник</h1>
+        <span>Реабілітолог, приватна практика</span>
+      </div>
+      <a href="#booking" class="btn btn-primary">Записатися</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-photo">👤</div>
+      <div class="hero-text">
+        <h2>Тарас Мельник</h2>
+        <p class="role">Реабілітолог · ЛФК, масаж, відновлення після травм і операцій</p>
+        <ul class="hero-list">
+          <li>Індивідуальний підхід до кожного пацієнта</li>
+          <li>Досвід роботи зі спортсменами та людьми похилого віку</li>
+          <li>Сучасні методики лікувальної фізкультури</li>
+          <li>Зручний запис і гнучкий графік прийому</li>
+        </ul>
+        <a href="#booking" class="btn btn-primary">Записатися на прийом</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>Послуги</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Консультація реабілітолога</h3>
+          <div class="price">400 грн</div>
+          <p>Оцінка стану, складання плану відновлення та рекомендацій</p>
+        </div>
+        <div class="service-card">
+          <h3>Лікувальна фізкультура (ЛФК)</h3>
+          <div class="price">500 грн</div>
+          <p>Індивідуальний комплекс вправ під контролем спеціаліста</p>
+        </div>
+        <div class="service-card">
+          <h3>Лікувальний масаж</h3>
+          <div class="price">600 грн</div>
+          <p>Масаж для зняття напруження та підтримки відновлення</p>
+        </div>
+        <div class="service-card">
+          <h3>Реабілітація після травм і операцій</h3>
+          <div class="price">700 грн</div>
+          <p>Комплексний супровід на етапі відновлення рухливості</p>
+        </div>
+        <div class="service-card">
+          <h3>Робота зі спортсменами</h3>
+          <div class="price">650 грн</div>
+          <p>Підготовка та відновлення з урахуванням фізичних навантажень</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section-alt" id="about">
+    <div class="container">
+      <h2>Про лікаря</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Займаюся реабілітацією понад 12 років, працюю з пацієнтами, які відновлюються після травм, операцій та тривалого фізичного навантаження. У практиці поєдную лікувальну фізкультуру, масаж та індивідуальні програми відновлення рухливості.</p>
+          <p>Окрему увагу приділяю роботі зі спортсменами, яким важливо повернутися до навантажень поступово й безпечно, а також людям похилого віку, для яких пріоритетом є підтримка рухливості та якості життя.</p>
+          <p>У роботі спираюся на індивідуальний підхід: кожна програма будується з урахуванням стану, історії травм та цілей конкретної людини.</p>
+        </div>
+        <div class="about-facts">
+          <ul>
+            <li><strong>Досвід</strong>12+ років приватної практики</li>
+            <li><strong>Освіта</strong>Вища медична освіта за напрямом фізична терапія та реабілітація</li>
+            <li><strong>Підвищення кваліфікації</strong>Регулярні курси з ЛФК та спортивної реабілітації</li>
+            <li><strong>Напрями</strong>Травми, післяопераційне відновлення, спортивна та вікова реабілітація</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="container">
+      <h2>Відгуки пацієнтів</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">«Проходила відновлення після операції на коліні. Заняття були підібрані поступово, завжди пояснювали, що і навіщо робимо».</p>
+          <div class="author">— Олена, 47 років</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">«Звернувся після травми плеча, важливо було повернутися до тренувань. Підхід уважний, все по плану, без зайвого поспіху».</p>
+          <div class="author">— Андрій, спортсмен-аматор</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">«Ходжу на ЛФК та масаж вже кілька місяців, стало легше рухатись. Дуже ввічливе і терпляче ставлення».</p>
+          <div class="author">— Валентина Петрівна, 68 років</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section class="section-alt" id="booking">
+    <div class="container">
+      <h2>Контакти та запис</h2>
+
+      <div class="contact-buttons">
+        <a href="tel:+380671234567" class="btn btn-primary">📞 Подзвонити</a>
+        <a href="viber://chat?number=%2B380671234567" class="btn btn-outline">💬 Написати у Viber</a>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3>Як з нами зв'язатися</h3>
+          <p>Телефон: +38 067 123 45 67</p>
+          <p>Прийом за попереднім записом</p>
+          <p>Заповніть форму — і ми зв'яжемось для узгодження часу</p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="form-group">
+            <label for="name">Ім'я</label>
+            <input type="text" id="name" name="name" required placeholder="Ваше ім'я">
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+380 XX XXX XX XX">
+          </div>
+          <div class="form-group">
+            <label for="time">Зручний час</label>
+            <input type="text" id="time" name="time" required placeholder="Напр. будні після 17:00">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Записатися</button>
+          <div class="form-success" id="formSuccess">Дякуємо, ми з вами зв'яжемось!</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Тарас Мельник — реабілітолог, приватна практика</p>
+      <p>+38 067 123 45 67</p>
+      <p class="disclaimer">Інформація на сайті має ознайомчий характер і не є медичною консультацією чи гарантією результату лікування. Програма роботи визначається індивідуально під час консультації.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var successEl = document.getElementById('formSuccess');
+      successEl.classList.add('visible');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
